@@ -110,6 +110,13 @@
   let verificationCheckedAt = null;
 
   document.documentElement.lang = language;
+  try {
+    const version = chrome.runtime?.getManifest?.()?.version;
+    if (version) {
+      $("version").textContent = `v${version}`;
+      $("version").hidden = false;
+    }
+  } catch { /* Keep the version badge hidden if the runtime is unavailable. */ }
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const message = words[element.dataset.i18n];
     if (message) element.textContent = message;

@@ -10,7 +10,7 @@ The extension has an English and Turkish interface, progress reporting, pause/re
 
 This project is distributed as source code. It is **not listed in the Chrome Web Store**.
 
-**[Download ClearSubs 1.0.1](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-1.0.1.zip)** · [SHA-256 checksum](https://github.com/haxcited/clearsubs/blob/main/downloads/SHA256SUMS)
+**[Download ClearSubs 1.0.2](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-1.0.2.zip)** · [SHA-256 checksum](https://github.com/haxcited/clearsubs/blob/main/downloads/SHA256SUMS)
 
 1. Download the installation ZIP above, use **Code → Download ZIP**, or clone this repository.
 2. Extract the ZIP to a folder you intend to keep.
@@ -25,7 +25,9 @@ Chrome documents this installation process in its [Hello World extension tutoria
 
 Replace the contents of the previously loaded `extension` folder with the files from the new package's `extension` folder. On `chrome://extensions`, press ClearSubs' **Reload** button. Then refresh the YouTube subscriptions page and scan again. Completed unsubscriptions remain in effect; the new scan discovers the remaining subscriptions.
 
-Version 1.0.1 fixes a delayed-timer case that could report a confirmation mismatch even when the correct dialog had appeared. It also keeps verification badges and tooltip text out of channel names. Stop and account checks still run before the final DOM read and before every click.
+Version 1.0.2 fixes a confirmed false mismatch for channel names ending in whitespace. YouTube can render `Unsubscribe from Example Channel ?`; the full channel name is still checked, with optional whitespace accepted before the question mark. The running version is shown in the popup and in-page panel so an older installation is easier to identify.
+
+Version 1.0.1 fixed a delayed-timer case and kept verification badges and tooltip text out of channel names. Stop and account checks still run before the final DOM read and before every click.
 
 ## Use
 
@@ -45,7 +47,7 @@ ClearSubs waits between channels rather than sending a burst of requests. The in
 
 ## Türkçe kurulum ve kullanım
 
-1. Yukarıdaki **Download ClearSubs 1.0.1** bağlantısından kurulum paketini indirin ve ZIP dosyasını çıkarın. **Code → Download ZIP** seçeneği de kullanılabilir.
+1. Yukarıdaki **Download ClearSubs 1.0.2** bağlantısından kurulum paketini indirin ve ZIP dosyasını çıkarın. **Code → Download ZIP** seçeneği de kullanılabilir.
 2. Chrome’da `chrome://extensions` adresini açın.
 3. Sağ üstteki **Geliştirici modu** seçeneğini açın.
 4. **Paketlenmemiş öğe yükle** düğmesine basın. Projenin içindeki **`extension`** klasörünü seçin; seçtiğiniz klasörün içinde `manifest.json` olmalıdır.
@@ -60,6 +62,8 @@ Bu işlem kanal aboneliklerini kaldırır. İndirilen JSON listesi başvuru ama�
 İptal edilen kanalların kaydını saklamak istiyorsanız sayfayı yenilemeden önce raporu indirin. Açık eklenti penceresi doğrulama sırasında raporu geçici olarak koruyabilir; bu kalıcı yedek değildir.
 
 **Mevcut kurulumu güncellemek için:** Yeni paketin `extension` klasöründeki dosyaları, Chrome'a daha önce yüklediğiniz `extension` klasöründekilerin üzerine kopyalayın. `chrome://extensions` sayfasında ClearSubs kartının **Yenile** düğmesine basın. YouTube sayfasını da yenileyip yeniden tarayın. Önceden tamamlanan iptaller korunur.
+
+**1.0.2 düzeltmesi:** Adının sonunda boşluk bulunan kanallarda doğru onay penceresinin yanlışlıkla reddedilmesi giderildi. Soru işaretinden önceki boşluk kabul edilir; tam kanal adı doğrulaması korunur. Çalışan sürüm eklentide ve sayfadaki ilerleme panelinde gösterilir.
 
 ## Permissions and privacy
 
@@ -112,7 +116,7 @@ The current public distribution is GitHub; no Chrome Web Store listing has been 
 python3 scripts/package.py --store
 ```
 
-[Download the 1.0.1 store upload ZIP](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-webstore-1.0.1.zip). This ZIP contains the same extension code as the local install package. Do not upload the ordinary install ZIP, whose manifest is nested in a folder.
+[Download the 1.0.2 store upload ZIP](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-webstore-1.0.2.zip). This ZIP contains the same extension code as the local install package. Do not upload the ordinary install ZIP, whose manifest is nested in a folder.
 
 See [Chrome Web Store listing drafts and submission notes](docs/chrome-web-store.md). Store screenshots, publisher account details and a successful end-to-end live test remain necessary before submission. Preparing this package does not mean the extension has been reviewed or approved by Google.
 

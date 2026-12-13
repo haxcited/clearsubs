@@ -134,6 +134,26 @@ test('accepts the correct English confirmation including regex punctuation in na
   assert.equal(DOM.findConfirmButton(modal).id, 'confirm');
 });
 
+test('accepts harmless whitespace before the question mark while requiring the complete channel name', () => {
+  const title = 'Example Academy';
+  for (const language of ['en', 'tr']) {
+    for (const whitespace of [' ', '\u00a0', '\n']) {
+      const name = title + whitespace;
+      const doc = fixture(row('example-academy', name, subscribed(name)) + dialog(name, language));
+      const prompt = doc.querySelector('[role="dialog"] div');
+      prompt.textContent = prompt.textContent.replace(/\?$/u, whitespace + '?');
+      const [channel] = DOM.listChannels(doc);
+      assert.equal(channel.name, title, 'the scan trims the channel title');
+      assert.ok(DOM.findUnsubscribeDialog(doc, channel.name), language + ' whitespace U+' + whitespace.codePointAt(0).toString(16));
+      assert.equal(DOM.findUnsubscribeDialog(doc, 'Example'), null, 'a prefix is not the complete channel name');
+      assert.equal(DOM.findUnsubscribeDialog(doc, title + ' Extra'), null, 'a different longer name must not match');
+      assert.equal(DOM.findUnsubscribeDialog(doc, 'Different Academy'), null);
+      const wrong = fixture(dialog(title + ' Extra' + whitespace, language));
+      assert.equal(DOM.findUnsubscribeDialog(wrong, title), null, 'whitespace must not admit another channel with the same prefix');
+    }
+  }
+});
+
 test('never confirms a different channel, even if its name contains the intended name', () => {
   const doc = fixture(dialog('Example Extra'));
   assert.equal(DOM.findUnsubscribeDialog(doc, 'Example'), null);

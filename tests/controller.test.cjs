@@ -155,6 +155,25 @@ test('removes channels sequentially and never clicks a Subscribe control', async
   assert.equal(exported.events.filter(event => event.type === 'unsubscribed').length, 2);
 });
 
+test('finishes a 24-channel queue with trailing whitespace in the ninth and later channel names', async t => {
+  const names = Array.from({ length: 24 }, (_, index) => 'Synthetic Academy ' + String(index + 1).padStart(2, '0'));
+  names[8] += ' ';
+  names[12] += '\u00a0';
+  names[18] += '\n';
+  const h = harness(t, { channels: names, settings: { scanTimeout: 5000 } });
+  await h.scan();
+  assert.equal(h.controller.getState().phase, 'ready');
+  assert.equal(h.controller.getState().total, 24);
+  await h.start();
+  const state = h.controller.getState();
+  assert.equal(state.phase, 'done', state.error);
+  assert.equal(state.completed, 24);
+  assert.equal(state.remaining, 0);
+  assert.equal(state.verified, false, 'the completed queue still requires fresh-page verification');
+  assert.deepEqual(h.actions.filter(action => action.startsWith('confirm:')), names.map(name => 'confirm:' + name));
+  assert.equal(h.actions.some(action => action.startsWith('RESUBSCRIBE:')), false);
+});
+
 test('stop when the confirmation opens prevents the confirmation click', async t => {
   const h = harness(t, { channels: ['Fixture Alpha'] });
   h.onDialog = () => h.command('stop');

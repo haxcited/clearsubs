@@ -1,6 +1,6 @@
 {
   "name": "clearsubs",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "A local-first Chrome extension for clearing YouTube channel subscriptions.",
   "license": "MIT",

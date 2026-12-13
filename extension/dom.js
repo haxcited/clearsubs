@@ -156,10 +156,12 @@
     const value = fold(dialogText);
     // Require the full channel name in a known confirmation template. Merely
     // finding the name somewhere in a dialog could confirm a different channel.
+    // YouTube preserves a channel name's trailing whitespace before its "?";
+    // the scanned name is trimmed, so allow only whitespace at that boundary.
     const patterns = [
-      '^unsubscribe from ' + name + '\\?\\s*(?:cancel\\s*)?(?:unsubscribe)?$',
-      '^' + name + '(?: kanalinin| kanalina olan| adli kanalin)? aboneliğinden çikilsin mi\\?\\s*(?:iptal\\s*|vazgeç\\s*)?(?:abonelikten çik(?:in)?)?$',
-      '^' + name + ' kanalina olan aboneliğinizden çikilsin mi\\?\\s*(?:iptal\\s*|vazgeç\\s*)?(?:abonelikten çik(?:in)?)?$'
+      '^unsubscribe from ' + name + '\\s*\\?\\s*(?:cancel\\s*)?(?:unsubscribe)?$',
+      '^' + name + '(?: kanalinin| kanalina olan| adli kanalin)? aboneliğinden çikilsin mi\\s*\\?\\s*(?:iptal\\s*|vazgeç\\s*)?(?:abonelikten çik(?:in)?)?$',
+      '^' + name + ' kanalina olan aboneliğinizden çikilsin mi\\s*\\?\\s*(?:iptal\\s*|vazgeç\\s*)?(?:abonelikten çik(?:in)?)?$'
     ];
     return patterns.some(pattern => new RegExp(pattern, 'u').test(value));
   }

@@ -1,6 +1,6 @@
 # Chrome Web Store submission draft
 
-This document contains proposed listing text and reviewer notes for ClearSubs 1.0.1. It is a preparation document, not evidence that the extension has been submitted, approved or fully validated in live use.
+This document contains proposed listing text and reviewer notes for ClearSubs 1.0.2. It is a preparation document, not evidence that the extension has been submitted, approved or fully validated in live use.
 
 ## Listing
 
@@ -53,7 +53,7 @@ Channel names, channel links, subscription states and related progress messages 
 
 ### Remote code
 
-ClearSubs 1.0.1 does not load or execute remotely hosted code. All JavaScript used by the extension is included in its package. It does not download executable JavaScript or WebAssembly at runtime.
+ClearSubs 1.0.2 does not load or execute remotely hosted code. All JavaScript used by the extension is included in its package. It does not download executable JavaScript or WebAssembly at runtime.
 
 ## Public links
 
@@ -94,7 +94,7 @@ Confirm that `manifest.json` is at the ZIP root alongside the extension scripts 
 
 - Provide the publisher account information, verified contact details and required account setup.
 - Prepare accurate product screenshots and required Store graphic assets. The repository currently includes extension icons, but no completed Store screenshot set or promotional tile.
-- Complete an end-to-end live test of version 1.0.1, including the final refresh-and-verify step. The 52 automated tests use synthetic fixtures. Earlier live testing found a stop after 10 removals in version 1.0.0; successful live completion of the entire 1.0.1 workflow has not yet been established.
+- Complete an end-to-end live test of version 1.0.2, including the final refresh-and-verify step. Automated tests use synthetic fixtures. A live run exposed a false confirmation mismatch for a channel name ending in whitespace. Version 1.0.2 addresses that observed matching bug; successful live completion of the entire updated workflow has not yet been established.
 - Review the final package, current Privacy tab selections, listing text and support/privacy links together before submitting.
 
 ## Official preparation references

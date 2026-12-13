@@ -9,8 +9,12 @@
   'use strict';
   const { window: win, chrome, dom: D, settings = {} } = options;
   const doc = win.document;
+  const version = (() => {
+    try { return chrome?.runtime?.getManifest?.()?.version || 'unknown'; }
+    catch { return 'unknown'; }
+  })();
   const config = { poll: 120, stepTimeout: 10000, scanInterval: 750, scanTimeout: 90000, settledRounds: 3, delay: 1800, ...settings };
-  const state = { phase: 'idle', total: 0, completed: 0, remaining: 0, discovered: 0, current: '', error: '', verified: false };
+  const state = { version, phase: 'idle', total: 0, completed: 0, remaining: 0, discovered: 0, current: '', error: '', verified: false };
   let job = null, stopRequested = false, pauseRequested = false, account = null, panel = null;
   let known = new Map(), completed = new Set(), events = [], startedAt = null;
   const tr = (win.navigator.language || '').toLowerCase().startsWith('tr');
@@ -188,7 +192,7 @@
     const command = message.command;
     try {
       if (command === 'status') return { ok: true, state: getState() };
-      if (command === 'export') return { ok: true, state: getState(), export: { format: 'clearsubs-report-v1', exportedAt: new Date().toISOString(), startedAt, state: getState(), channels: Array.from(known.values()), events: [...events] } };
+      if (command === 'export') return { ok: true, state: getState(), export: { format: 'clearsubs-report-v1', version, exportedAt: new Date().toISOString(), startedAt, state: getState(), channels: Array.from(known.values()), events: [...events] } };
       if (command === 'stop') {
         stopRequested = true; pauseRequested = false;
         update({ phase: job ? 'stopping' : 'stopped', verified: false });
@@ -225,6 +229,7 @@
     const shadow = host.attachShadow({ mode: 'closed' });
     shadow.innerHTML = `<style>:host{all:initial;position:fixed;right:18px;bottom:18px;z-index:2147483647}section{font:13px/1.5 system-ui,sans-serif;width:270px;padding:17px;color:#eef2ff;background:#171c2b;border:1px solid #3a435b;border-radius:14px;box-shadow:0 8px 40px #0006}header{font-weight:750;font-size:16px;margin-bottom:8px}p{margin:5px 0;overflow-wrap:anywhere}progress{width:100%;height:7px;accent-color:#93c5fd;margin:9px 0}button{font:inherit;border:1px solid #60708d;border-radius:7px;padding:6px 10px;background:#28334d;color:#fff;cursor:pointer}button:disabled{opacity:.4;cursor:default}nav{display:flex;gap:8px;margin-top:8px}.quiet{color:#b6c3df;font-size:12px}</style><section aria-label="ClearSubs"><header>ClearSubs</header><p id="phase" role="status" aria-live="polite"></p><p id="current"></p><progress max="1" value="0"></progress><p id="count" class="quiet"></p><nav><button id="pause"></button><button id="stop"></button><button id="hide"></button></nav></section>`;
     panel = { host, shadow };
+    shadow.querySelector('header').textContent = version === 'unknown' ? 'ClearSubs' : `ClearSubs · v${version}`;
     shadow.getElementById('pause').addEventListener('click', () => handle({ source: 'clearsubs', command: state.phase === 'paused' ? 'resume' : 'pause' }));
     shadow.getElementById('stop').addEventListener('click', () => handle({ source: 'clearsubs', command: 'stop' }));
     shadow.getElementById('hide').addEventListener('click', () => { if (job) return; host.remove(); panel = null; });
