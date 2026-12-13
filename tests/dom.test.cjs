@@ -61,6 +61,16 @@ test('finds subscribed controls and skips hidden stale duplicate controls', () =
   assert.match(list[0].button.getAttribute('aria-label'), /^Current setting/);
 });
 
+test('reads the channel title leaf without visible verification badge or tooltip text', () => {
+  const doc = fixture(row('example-brand', 'Example Brand', subscribed('Example Brand')) + dialog('Example Brand'));
+  doc.querySelector('ytd-channel-name').insertAdjacentHTML('beforeend',
+    '<span aria-label="Verified"> Verified</span><tp-yt-paper-tooltip> Verified creator</tp-yt-paper-tooltip>');
+  assert.match(doc.querySelector('#channel-title').textContent, /Verified/);
+  const [channel] = DOM.listChannels(doc);
+  assert.equal(channel.name, 'Example Brand');
+  assert.ok(DOM.findUnsubscribeDialog(doc, channel.name));
+});
+
 test('does not treat Subscribe as subscribed even with stale subscribed attribute', () => {
   const doc = fixture(row('example', 'Example Channel', `
     <ytd-subscribe-button-renderer subscribed><button aria-label="Subscribe to Example Channel.">Subscribe</button></ytd-subscribe-button-renderer>`));

@@ -218,6 +218,46 @@ test('a confirmation naming another channel is never accepted', async t => {
   assert.equal(h.actions.some(action => action.startsWith('confirm:')), false);
 });
 
+test('a delayed poll performs a fresh guarded read before reporting a timeout', async t => {
+  for (const stopDuringDelay of [false, true]) {
+    await t.test(stopDuringDelay ? 'stop during the delay still prevents confirmation' : 'a ready matching dialog is accepted after the delayed tick', async child => {
+      const h = harness(child, { channels: ['Fixture Alpha'], settings: { poll: 2, stepTimeout: 5 } });
+      const nativeTimer = h.win.setTimeout.bind(h.win);
+      let delayOnePoll = false;
+      let delayedPolls = 0;
+      h.win.setTimeout = (callback, ms, ...args) => {
+        if (delayOnePoll && ms === 2) {
+          delayOnePoll = false; delayedPolls++;
+          return nativeTimer(callback, 25, ...args);
+        }
+        return nativeTimer(callback, ms, ...args);
+      };
+      h.onDialog = () => {
+        const modal = h.doc.querySelector('[role="dialog"]');
+        modal.remove();
+        delayOnePoll = true;
+        // The site renders its correct dialog before a throttled poll returns.
+        // Use the host timer so only the controller's one poll is delayed.
+        setTimeout(() => {
+          h.doc.body.append(modal);
+          if (stopDuringDelay) h.command('stop');
+        }, 3);
+      };
+      await h.scan(); await h.start();
+      assert.equal(delayedPolls, 1, 'the test must exercise a poll beyond its timeout');
+      if (stopDuringDelay) {
+        assert.equal(h.controller.getState().phase, 'stopped');
+        assert.equal(h.controller.getState().completed, 0);
+        assert.equal(h.actions.some(action => action.startsWith('confirm:')), false);
+      } else {
+        assert.equal(h.controller.getState().phase, 'done');
+        assert.equal(h.controller.getState().completed, 1);
+        assert.equal(h.actions.filter(action => action.startsWith('confirm:')).length, 1);
+      }
+    });
+  }
+});
+
 test('row disappearance after confirmation is not counted as successful removal', async t => {
   const h = harness(t, { channels: ['Fixture Alpha'], removeRowOnConfirm: true });
   await h.scan(); await h.start();

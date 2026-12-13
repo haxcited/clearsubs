@@ -43,17 +43,19 @@
   }
   async function waitFor(read, message, timeout = config.stepTimeout) {
     let elapsed = 0;
-    while (elapsed < timeout) {
+    for (;;) {
       await guard();
       const error = D.hasError(doc);
       if (error) throw new Error(error);
       const result = read();
       if (result) return result;
+      // A backgrounded tab can wake after the deadline. Always inspect the
+      // fresh DOM once after that wake, with stop/context checks still first.
+      if (elapsed >= timeout) throw new Error(message);
       const before = Date.now();
       await tick(config.poll);
       elapsed += Date.now() - before;
     }
-    throw new Error(message);
   }
   async function click(element, validate = () => true) {
     await guard();

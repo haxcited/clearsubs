@@ -10,7 +10,7 @@ The extension has an English and Turkish interface, progress reporting, pause/re
 
 This project is distributed as source code. It is **not listed in the Chrome Web Store**.
 
-**[Download ClearSubs 1.0.0](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-1.0.0.zip)** · [SHA-256 checksum](https://github.com/haxcited/clearsubs/blob/main/downloads/SHA256SUMS)
+**[Download ClearSubs 1.0.1](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-1.0.1.zip)** · [SHA-256 checksum](https://github.com/haxcited/clearsubs/blob/main/downloads/SHA256SUMS)
 
 1. Download the installation ZIP above, use **Code → Download ZIP**, or clone this repository.
 2. Extract the ZIP to a folder you intend to keep.
@@ -20,6 +20,12 @@ This project is distributed as source code. It is **not listed in the Chrome Web
 6. Open [YouTube’s All subscriptions page](https://www.youtube.com/feed/channels) and select ClearSubs from Chrome’s extensions menu.
 
 Chrome documents this installation process in its [Hello World extension tutorial](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
+
+### Update an unpacked installation
+
+Replace the contents of the previously loaded `extension` folder with the files from the new package's `extension` folder. On `chrome://extensions`, press ClearSubs' **Reload** button. Then refresh the YouTube subscriptions page and scan again. Completed unsubscriptions remain in effect; the new scan discovers the remaining subscriptions.
+
+Version 1.0.1 fixes a delayed-timer case that could report a confirmation mismatch even when the correct dialog had appeared. It also keeps verification badges and tooltip text out of channel names. Stop and account checks still run before the final DOM read and before every click.
 
 ## Use
 
@@ -39,7 +45,7 @@ ClearSubs waits between channels rather than sending a burst of requests. The in
 
 ## Türkçe kurulum ve kullanım
 
-1. Yukarıdaki **Download ClearSubs 1.0.0** bağlantısından kurulum paketini indirin ve ZIP dosyasını çıkarın. **Code → Download ZIP** seçeneği de kullanılabilir.
+1. Yukarıdaki **Download ClearSubs 1.0.1** bağlantısından kurulum paketini indirin ve ZIP dosyasını çıkarın. **Code → Download ZIP** seçeneği de kullanılabilir.
 2. Chrome’da `chrome://extensions` adresini açın.
 3. Sağ üstteki **Geliştirici modu** seçeneğini açın.
 4. **Paketlenmemiş öğe yükle** düğmesine basın. Projenin içindeki **`extension`** klasörünü seçin; seçtiğiniz klasörün içinde `manifest.json` olmalıdır.
@@ -52,6 +58,8 @@ ClearSubs waits between channels rather than sending a burst of requests. The in
 Bu işlem kanal aboneliklerini kaldırır. İndirilen JSON listesi başvuru amaçlıdır; otomatik geri alma özelliği değildir. Sayfa yenilenirse, sekme kapanırsa veya başka sayfaya geçilirse işlem kendiliğinden devam etmez.
 
 İptal edilen kanalların kaydını saklamak istiyorsanız sayfayı yenilemeden önce raporu indirin. Açık eklenti penceresi doğrulama sırasında raporu geçici olarak koruyabilir; bu kalıcı yedek değildir.
+
+**Mevcut kurulumu güncellemek için:** Yeni paketin `extension` klasöründeki dosyaları, Chrome'a daha önce yüklediğiniz `extension` klasöründekilerin üzerine kopyalayın. `chrome://extensions` sayfasında ClearSubs kartının **Yenile** düğmesine basın. YouTube sayfasını da yenileyip yeniden tarayın. Önceden tamamlanan iptaller korunur.
 
 ## Permissions and privacy
 

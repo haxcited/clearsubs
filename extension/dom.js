@@ -107,7 +107,12 @@
         if (url) break;
       }
       if (url && seen.has(url)) continue;
-      const title = row.querySelector('ytd-channel-name #text, #channel-title #text, #channel-title, #text-container #text');
+      // querySelector on a comma list uses document order, not selector
+      // priority. Prefer the name leaf so badge text cannot enter the name.
+      const title = row.querySelector('ytd-channel-name #text') ||
+        row.querySelector('#channel-title #text') ||
+        row.querySelector('#text-container #text') ||
+        row.querySelector('#channel-title');
       let name = text(title && (title.innerText || title.textContent));
       if (!name) {
         const aria = button ? button.getAttribute('aria-label') || '' : '';
