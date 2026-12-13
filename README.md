@@ -104,6 +104,18 @@ Automated tests use synthetic DOM fixtures. They check specific supported UI cas
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution and validation guidance.
 
+## Chrome Web Store submission
+
+The current public distribution is GitHub; no Chrome Web Store listing has been published yet. A separate upload package puts `manifest.json` directly at the ZIP root, as required by the store:
+
+```bash
+python3 scripts/package.py --store
+```
+
+[Download the 1.0.1 store upload ZIP](https://github.com/haxcited/clearsubs/raw/refs/heads/main/downloads/clearsubs-webstore-1.0.1.zip). This ZIP contains the same extension code as the local install package. Do not upload the ordinary install ZIP, whose manifest is nested in a folder.
+
+See [Chrome Web Store listing drafts and submission notes](docs/chrome-web-store.md). Store screenshots, publisher account details and a successful end-to-end live test remain necessary before submission. Preparing this package does not mean the extension has been reviewed or approved by Google.
+
 ## License
 
 [MIT](LICENSE). ClearSubs is an independent project and is not affiliated with YouTube or Google.
