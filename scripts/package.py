@@ -1,0 +1,23 @@
+"""Build a reproducible, dependency-free unpacked extension archive."""
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import hashlib
+import json
+
+root = Path(__file__).resolve().parent.parent
+version = json.loads((root / "extension/manifest.json").read_text())["version"]
+out = root / "dist"
+out.mkdir(exist_ok=True)
+target = out / f"clearsubs-{version}.zip"
+files = sorted(p for p in (root / "extension").rglob("*") if p.is_file())
+files += [root / f for f in ("README.md", "LICENSE", "PRIVACY.md", "CONTRIBUTING.md")]
+with ZipFile(target, "w", ZIP_DEFLATED, compresslevel=9) as archive:
+    for file in files:
+        name = f"clearsubs-{version}/" + file.relative_to(root).as_posix()
+        info = ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+        info.compress_type = ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        archive.writestr(info, file.read_bytes())
+digest = hashlib.sha256(target.read_bytes()).hexdigest()
+(out / "SHA256SUMS").write_text(f"{digest}  {target.name}\n")
+print(f"{target}\n{target.stat().st_size} bytes\nSHA256 {digest}")

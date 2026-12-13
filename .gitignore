@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.zip
+!downloads/clearsubs-*.zip
+*.crx
+*.pem
+.DS_Store
+.env
+.env.*
+!.env.example
+exports/
+clearsubs-export*.json
+clearsubs-report-*.json

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClearSubs</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" width="36" height="36" alt="">
+        <div>
+          <h1>ClearSubs</h1>
+          <p class="subtitle" data-i18n="subtitle">Your subscriptions, a fresh start.</p>
+        </div>
+      </div>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <main>
+      <section id="connect-view" class="connect-view">
+        <div class="connect-icon" aria-hidden="true">↗</div>
+        <h2 id="connect-title" data-i18n="connecting">Connecting to this tab…</h2>
+        <p id="connect-description" data-i18n="connectingDescription">Checking the YouTube subscriptions page.</p>
+        <button id="open-page" class="button primary" type="button" hidden data-i18n="openPage">Open subscriptions</button>
+      </section>
+
+      <section id="workspace" hidden>
+        <div class="status-line">
+          <span id="phase-dot" class="phase-dot" aria-hidden="true"></span>
+          <p id="phase" role="status" aria-live="polite" data-i18n="idle">Ready to scan</p>
+          <span id="percent" class="percent"></span>
+        </div>
+
+        <div class="progress-card">
+          <progress id="progress" value="0" max="100" aria-label="Progress"></progress>
+          <div class="stats">
+            <div><strong id="total">—</strong><span data-i18n="total">Found</span></div>
+            <div><strong id="completed">0</strong><span data-i18n="completed">Removed</span></div>
+            <div><strong id="remaining">—</strong><span data-i18n="remaining">Remaining</span></div>
+          </div>
+        </div>
+
+        <p id="current" class="current" aria-live="off" hidden></p>
+        <p id="notice" class="notice" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <button id="verify" class="button secondary verify-button" type="button" hidden data-i18n="verifyButton">Refresh and verify</button>
+
+        <div id="setup-controls" class="setup-controls">
+          <button id="scan" class="button secondary" type="button" data-i18n="scan">Scan subscriptions</button>
+          <label class="confirmation" for="confirmation">
+            <input id="confirmation" type="checkbox">
+            <span data-i18n="confirmation">I want to unsubscribe from every channel in this account.</span>
+          </label>
+          <button id="start" class="button primary" type="button" disabled data-i18n="start">Unsubscribe from all</button>
+        </div>
+
+        <div id="run-controls" class="run-controls" hidden>
+          <button id="pause" class="button secondary" type="button" data-i18n="pause">Pause</button>
+          <button id="resume" class="button primary" type="button" hidden data-i18n="resume">Resume</button>
+          <button id="stop" class="button stop" type="button" data-i18n="stop">Stop</button>
+        </div>
+
+        <button id="export" class="export-button" type="button" disabled data-i18n="export">Export channel list & report</button>
+        <p class="help" data-i18n="help">YouTube stays in control. Keep its tab open while ClearSubs works; you can close this popup.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span class="privacy-dot" aria-hidden="true"></span>
+      <span data-i18n="privacy">Local only. No tracking. No sign-in.</span>
+    </footer>
+  </body>
+</html>
